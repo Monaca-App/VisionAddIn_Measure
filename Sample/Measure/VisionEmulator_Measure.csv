@@ -1,0 +1,21 @@
+; ==============================================================================
+; Vision Macro Script: VisionEmulator_Measure
+; 目的: VisionEmulator 仮想カメラ (Port 18103) と連携した寸法・面積・角度計測サンプル
+; 生成AI: Antigravity
+; ==============================================================================
+
+COMMAND, "VisionEmulator_Measure", "RESULT"
+; VisionEmulator 連携 4モード(WIDTH/HEIGHT/AREA/ANGLE)寸法計測サンプル
+,PARAM, CAM_URL, Text, "仮想カメラURL", "http://127.0.0.1:18103/snapshot.png"
+,PARAM, SCALE_MM_PX, Text, "校正係数(mm/px)", "0.025"
+
+,SEQUENCE, 010, Cam_Open, "$CAM_URL$", "640x480", "Vision_Measure_Cam"
+,SEQUENCE, 020, Cam_SetROI, "ROI_PART", "0.15,0.15,0.70,0.70"
+,SEQUENCE, 030, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_MeasureDim, "ROI_PART", "WIDTH", "$SCALE_MM_PX$"
+,SEQUENCE, 042, Vis_MeasureDim, "ROI_PART", "HEIGHT", "$SCALE_MM_PX$"
+,SEQUENCE, 044, Vis_MeasureDim, "ROI_PART", "AREA", "$SCALE_MM_PX$"
+,SEQUENCE, 046, Vis_MeasureDim, "ROI_PART", "ANGLE", "$SCALE_MM_PX$"
+,SEQUENCE, 050, Cam_PasteToCell, "G10:K20", "ANNOTATED", "FIT"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Exit
